@@ -1,0 +1,1442 @@
+[
+  {
+    "kode": "JPL-01",
+    "nama": "Perlintasan Rel KA #1",
+    "osm_id": 266432804,
+    "delay_menit": 10.0,
+    "lat": -7.241929,
+    "lon": 112.756937,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-02",
+    "nama": "Perlintasan Rel KA #2",
+    "osm_id": 270613563,
+    "delay_menit": 10.0,
+    "lat": -7.253339,
+    "lon": 112.720366,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-03",
+    "nama": "Perlintasan Rel KA #3",
+    "osm_id": 270613599,
+    "delay_menit": 10.0,
+    "lat": -7.253163,
+    "lon": 112.716133,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-04",
+    "nama": "Perlintasan Rel KA #4",
+    "osm_id": 270613612,
+    "delay_menit": 10.0,
+    "lat": -7.251316,
+    "lon": 112.710639,
+    "kecamatan": "Asem Rowo"
+  },
+  {
+    "kode": "JPL-05",
+    "nama": "Perlintasan Rel KA #5",
+    "osm_id": 316465617,
+    "delay_menit": 10.0,
+    "lat": -7.245434,
+    "lon": 112.641908,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-06",
+    "nama": "Perlintasan Rel KA #8",
+    "osm_id": 320089805,
+    "delay_menit": 10.0,
+    "lat": -7.223583,
+    "lon": 112.749226,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-07",
+    "nama": "Perlintasan Rel KA #9",
+    "osm_id": 335622186,
+    "delay_menit": 10.0,
+    "lat": -7.296079,
+    "lon": 112.743814,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-08",
+    "nama": "Perlintasan Rel KA #10",
+    "osm_id": 415826793,
+    "delay_menit": 10.0,
+    "lat": -7.249142,
+    "lon": 112.753636,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-09",
+    "nama": "Perlintasan Rel KA #11",
+    "osm_id": 417251507,
+    "delay_menit": 10.0,
+    "lat": -7.24589,
+    "lon": 112.732632,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-10",
+    "nama": "Perlintasan Rel KA #12",
+    "osm_id": 417251510,
+    "delay_menit": 10.0,
+    "lat": -7.245733,
+    "lon": 112.732656,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-11",
+    "nama": "Perlintasan Rel KA #13",
+    "osm_id": 420808478,
+    "delay_menit": 10.0,
+    "lat": -7.2226,
+    "lon": 112.733567,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-12",
+    "nama": "Perlintasan Rel KA #14",
+    "osm_id": 421177567,
+    "delay_menit": 10.0,
+    "lat": -7.260843,
+    "lon": 112.753526,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-13",
+    "nama": "Perlintasan Rel KA #15",
+    "osm_id": 421177570,
+    "delay_menit": 10.0,
+    "lat": -7.261472,
+    "lon": 112.753206,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-14",
+    "nama": "Perlintasan Rel KA #16",
+    "osm_id": 429979889,
+    "delay_menit": 10.0,
+    "lat": -7.256118,
+    "lon": 112.752824,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-15",
+    "nama": "Perlintasan Rel KA #17",
+    "osm_id": 429983505,
+    "delay_menit": 10.0,
+    "lat": -7.244498,
+    "lon": 112.751623,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-16",
+    "nama": "Perlintasan Rel KA #18",
+    "osm_id": 429983509,
+    "delay_menit": 10.0,
+    "lat": -7.243411,
+    "lon": 112.747191,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-17",
+    "nama": "Perlintasan Rel KA #19",
+    "osm_id": 429983513,
+    "delay_menit": 10.0,
+    "lat": -7.243661,
+    "lon": 112.747191,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-18",
+    "nama": "Perlintasan Rel KA #20",
+    "osm_id": 429983528,
+    "delay_menit": 10.0,
+    "lat": -7.243448,
+    "lon": 112.74751,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-19",
+    "nama": "Perlintasan Rel KA #21",
+    "osm_id": 429983531,
+    "delay_menit": 10.0,
+    "lat": -7.243629,
+    "lon": 112.747514,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-20",
+    "nama": "Perlintasan Rel KA #22",
+    "osm_id": 534580078,
+    "delay_menit": 10.0,
+    "lat": -7.291157,
+    "lon": 112.747253,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-21",
+    "nama": "Perlintasan Rel KA #23",
+    "osm_id": 534580240,
+    "delay_menit": 10.0,
+    "lat": -7.337342,
+    "lon": 112.729912,
+    "kecamatan": "Wonocolo"
+  },
+  {
+    "kode": "JPL-22",
+    "nama": "Perlintasan Rel KA #24",
+    "osm_id": 821525340,
+    "delay_menit": 10.0,
+    "lat": -7.291137,
+    "lon": 112.747218,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-23",
+    "nama": "Perlintasan Rel KA #25",
+    "osm_id": 821525354,
+    "delay_menit": 10.0,
+    "lat": -7.291068,
+    "lon": 112.747245,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-24",
+    "nama": "Perlintasan Rel KA #26",
+    "osm_id": 821525398,
+    "delay_menit": 10.0,
+    "lat": -7.291089,
+    "lon": 112.747283,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-25",
+    "nama": "Perlintasan Rel KA #27",
+    "osm_id": 821531325,
+    "delay_menit": 10.0,
+    "lat": -7.327246,
+    "lon": 112.731789,
+    "kecamatan": "Wonocolo"
+  },
+  {
+    "kode": "JPL-26",
+    "nama": "Perlintasan Rel KA #28",
+    "osm_id": 839609079,
+    "delay_menit": 10.0,
+    "lat": -7.257174,
+    "lon": 112.680432,
+    "kecamatan": "Tandes"
+  },
+  {
+    "kode": "JPL-27",
+    "nama": "Perlintasan Rel KA #29",
+    "osm_id": 1091384756,
+    "delay_menit": 10.0,
+    "lat": -7.232826,
+    "lon": 112.728649,
+    "kecamatan": "Krembangan"
+  },
+  {
+    "kode": "JPL-28",
+    "nama": "Perlintasan Rel KA #30",
+    "osm_id": 1091384757,
+    "delay_menit": 10.0,
+    "lat": -7.232628,
+    "lon": 112.728739,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-29",
+    "nama": "Perlintasan Rel KA #31",
+    "osm_id": 1114720154,
+    "delay_menit": 10.0,
+    "lat": -7.228637,
+    "lon": 112.754802,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-30",
+    "nama": "Perlintasan Rel KA #33",
+    "osm_id": 1359961671,
+    "delay_menit": 10.0,
+    "lat": -7.242045,
+    "lon": 112.7569,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-31",
+    "nama": "Perlintasan Rel KA #34",
+    "osm_id": 1359984077,
+    "delay_menit": 10.0,
+    "lat": -7.234208,
+    "lon": 112.756052,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-32",
+    "nama": "Perlintasan Rel KA #35",
+    "osm_id": 1359984084,
+    "delay_menit": 10.0,
+    "lat": -7.235927,
+    "lon": 112.755108,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-33",
+    "nama": "Perlintasan Rel KA #36",
+    "osm_id": 1361078012,
+    "delay_menit": 10.0,
+    "lat": -7.305497,
+    "lon": 112.736348,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-34",
+    "nama": "Perlintasan Rel KA #37",
+    "osm_id": 1361078013,
+    "delay_menit": 10.0,
+    "lat": -7.306998,
+    "lon": 112.735082,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-35",
+    "nama": "Perlintasan Rel KA #38",
+    "osm_id": 1361078018,
+    "delay_menit": 10.0,
+    "lat": -7.328546,
+    "lon": 112.718,
+    "kecamatan": "Jambangan"
+  },
+  {
+    "kode": "JPL-36",
+    "nama": "Perlintasan Rel KA #40",
+    "osm_id": 1510865759,
+    "delay_menit": 10.0,
+    "lat": -7.209575,
+    "lon": 112.731761,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-37",
+    "nama": "Perlintasan Rel KA #41",
+    "osm_id": 1510865760,
+    "delay_menit": 10.0,
+    "lat": -7.210658,
+    "lon": 112.72465,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-38",
+    "nama": "Perlintasan Rel KA #43",
+    "osm_id": 1722256117,
+    "delay_menit": 10.0,
+    "lat": -7.223334,
+    "lon": 112.749086,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-39",
+    "nama": "Perlintasan Rel KA #44",
+    "osm_id": 2124891612,
+    "delay_menit": 10.0,
+    "lat": -7.211494,
+    "lon": 112.733845,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-40",
+    "nama": "Perlintasan Rel KA #45",
+    "osm_id": 2124891613,
+    "delay_menit": 10.0,
+    "lat": -7.211771,
+    "lon": 112.734027,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-41",
+    "nama": "Perlintasan Rel KA #46",
+    "osm_id": 2124891615,
+    "delay_menit": 10.0,
+    "lat": -7.220846,
+    "lon": 112.740769,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-42",
+    "nama": "Perlintasan Rel KA #47",
+    "osm_id": 2124891616,
+    "delay_menit": 10.0,
+    "lat": -7.220865,
+    "lon": 112.740906,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-43",
+    "nama": "Perlintasan Rel KA #48",
+    "osm_id": 2124891618,
+    "delay_menit": 10.0,
+    "lat": -7.223154,
+    "lon": 112.748982,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-44",
+    "nama": "Perlintasan Rel KA #49",
+    "osm_id": 2304445569,
+    "delay_menit": 10.0,
+    "lat": -7.255992,
+    "lon": 112.752861,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-45",
+    "nama": "Perlintasan Rel KA #53",
+    "osm_id": 3043598442,
+    "delay_menit": 10.0,
+    "lat": -7.307186,
+    "lon": 112.736063,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-46",
+    "nama": "Perlintasan Rel KA #54",
+    "osm_id": 3195249437,
+    "delay_menit": 10.0,
+    "lat": -7.253343,
+    "lon": 112.720474,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-47",
+    "nama": "Perlintasan Rel KA #55",
+    "osm_id": 3199556568,
+    "delay_menit": 10.0,
+    "lat": -7.271584,
+    "lon": 112.751558,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-48",
+    "nama": "Perlintasan Rel KA #56",
+    "osm_id": 3199556572,
+    "delay_menit": 10.0,
+    "lat": -7.267838,
+    "lon": 112.751906,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-49",
+    "nama": "Perlintasan Rel KA #57",
+    "osm_id": 3260846648,
+    "delay_menit": 10.0,
+    "lat": -7.280367,
+    "lon": 112.749677,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-50",
+    "nama": "Perlintasan Rel KA #58",
+    "osm_id": 3267667431,
+    "delay_menit": 10.0,
+    "lat": -7.240914,
+    "lon": 112.628916,
+    "kecamatan": "Pakal"
+  },
+  {
+    "kode": "JPL-51",
+    "nama": "Perlintasan Rel KA #59",
+    "osm_id": 3273122139,
+    "delay_menit": 10.0,
+    "lat": -7.244452,
+    "lon": 112.751562,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-52",
+    "nama": "Perlintasan Rel KA #60",
+    "osm_id": 3300055545,
+    "delay_menit": 10.0,
+    "lat": -7.316331,
+    "lon": 112.734119,
+    "kecamatan": "Wonocolo"
+  },
+  {
+    "kode": "JPL-53",
+    "nama": "Perlintasan Rel KA #62",
+    "osm_id": 3651948111,
+    "delay_menit": 10.0,
+    "lat": -7.256208,
+    "lon": 112.752793,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-54",
+    "nama": "Perlintasan Rel KA #63",
+    "osm_id": 3651948121,
+    "delay_menit": 10.0,
+    "lat": -7.244448,
+    "lon": 112.751634,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-55",
+    "nama": "Perlintasan Rel KA #64",
+    "osm_id": 3651961060,
+    "delay_menit": 10.0,
+    "lat": -7.249111,
+    "lon": 112.753277,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-56",
+    "nama": "Perlintasan Rel KA #65",
+    "osm_id": 3651961062,
+    "delay_menit": 10.0,
+    "lat": -7.244408,
+    "lon": 112.751575,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-57",
+    "nama": "Perlintasan Rel KA #66",
+    "osm_id": 3651961070,
+    "delay_menit": 10.0,
+    "lat": -7.256119,
+    "lon": 112.752852,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-58",
+    "nama": "Perlintasan Rel KA #67",
+    "osm_id": 3686521108,
+    "delay_menit": 10.0,
+    "lat": -7.242087,
+    "lon": 112.757027,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-59",
+    "nama": "Perlintasan Rel KA #68",
+    "osm_id": 4451388701,
+    "delay_menit": 10.0,
+    "lat": -7.24354,
+    "lon": 112.747193,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-60",
+    "nama": "Perlintasan Rel KA #69",
+    "osm_id": 4453037068,
+    "delay_menit": 10.0,
+    "lat": -7.256209,
+    "lon": 112.752818,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-61",
+    "nama": "Perlintasan Rel KA #70",
+    "osm_id": 4453037069,
+    "delay_menit": 10.0,
+    "lat": -7.256212,
+    "lon": 112.752849,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-62",
+    "nama": "Perlintasan Rel KA #71",
+    "osm_id": 4453045918,
+    "delay_menit": 10.0,
+    "lat": -7.255993,
+    "lon": 112.752833,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-63",
+    "nama": "Perlintasan Rel KA #72",
+    "osm_id": 4483289401,
+    "delay_menit": 10.0,
+    "lat": -7.300769,
+    "lon": 112.740228,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-64",
+    "nama": "Perlintasan Rel KA #73",
+    "osm_id": 4484887238,
+    "delay_menit": 10.0,
+    "lat": -7.31624,
+    "lon": 112.734139,
+    "kecamatan": "Wonocolo"
+  },
+  {
+    "kode": "JPL-65",
+    "nama": "Perlintasan Rel KA #74",
+    "osm_id": 4506003945,
+    "delay_menit": 10.0,
+    "lat": -7.257264,
+    "lon": 112.680768,
+    "kecamatan": "Tandes"
+  },
+  {
+    "kode": "JPL-66",
+    "nama": "Perlintasan Rel KA #75",
+    "osm_id": 4520306464,
+    "delay_menit": 10.0,
+    "lat": -7.323682,
+    "lon": 112.721841,
+    "kecamatan": "Jambangan"
+  },
+  {
+    "kode": "JPL-67",
+    "nama": "Perlintasan Rel KA #76",
+    "osm_id": 4540814766,
+    "delay_menit": 10.0,
+    "lat": -7.310058,
+    "lon": 112.732662,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-68",
+    "nama": "Perlintasan Rel KA #77",
+    "osm_id": 4541014449,
+    "delay_menit": 10.0,
+    "lat": -7.2216,
+    "lon": 112.746506,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-69",
+    "nama": "Perlintasan Rel KA #78",
+    "osm_id": 4541014450,
+    "delay_menit": 10.0,
+    "lat": -7.214158,
+    "lon": 112.735176,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-70",
+    "nama": "Perlintasan Rel KA #79",
+    "osm_id": 4542652509,
+    "delay_menit": 10.0,
+    "lat": -7.245118,
+    "lon": 112.732745,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-71",
+    "nama": "Perlintasan Rel KA #80",
+    "osm_id": 4576816700,
+    "delay_menit": 10.0,
+    "lat": -7.280372,
+    "lon": 112.749715,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-72",
+    "nama": "Perlintasan Rel KA #81",
+    "osm_id": 4586612443,
+    "delay_menit": 10.0,
+    "lat": -7.252879,
+    "lon": 112.714024,
+    "kecamatan": "Asem Rowo"
+  },
+  {
+    "kode": "JPL-73",
+    "nama": "Perlintasan Rel KA #82",
+    "osm_id": 4597395339,
+    "delay_menit": 10.0,
+    "lat": -7.300063,
+    "lon": 112.740802,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-74",
+    "nama": "Perlintasan Rel KA #83",
+    "osm_id": 4599825403,
+    "delay_menit": 10.0,
+    "lat": -7.283427,
+    "lon": 112.749007,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-75",
+    "nama": "Perlintasan Rel KA #84",
+    "osm_id": 4601261222,
+    "delay_menit": 10.0,
+    "lat": -7.255098,
+    "lon": 112.672813,
+    "kecamatan": "Tandes"
+  },
+  {
+    "kode": "JPL-76",
+    "nama": "Perlintasan Rel KA #85",
+    "osm_id": 4613767787,
+    "delay_menit": 10.0,
+    "lat": -7.19876,
+    "lon": 112.648035,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-77",
+    "nama": "Perlintasan Rel KA #86",
+    "osm_id": 4615874860,
+    "delay_menit": 10.0,
+    "lat": -7.243306,
+    "lon": 112.635842,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-78",
+    "nama": "Perlintasan Rel KA #87",
+    "osm_id": 4615874861,
+    "delay_menit": 10.0,
+    "lat": -7.240878,
+    "lon": 112.628926,
+    "kecamatan": "Pakal"
+  },
+  {
+    "kode": "JPL-79",
+    "nama": "Perlintasan Rel KA #88",
+    "osm_id": 4628345059,
+    "delay_menit": 10.0,
+    "lat": -7.233472,
+    "lon": 112.60886,
+    "kecamatan": "Pakal"
+  },
+  {
+    "kode": "JPL-80",
+    "nama": "Perlintasan Rel KA #89",
+    "osm_id": 4640352681,
+    "delay_menit": 10.0,
+    "lat": -7.333862,
+    "lon": 112.713777,
+    "kecamatan": "Jambangan"
+  },
+  {
+    "kode": "JPL-81",
+    "nama": "Perlintasan Rel KA #90",
+    "osm_id": 4694568260,
+    "delay_menit": 10.0,
+    "lat": -7.331438,
+    "lon": 112.730885,
+    "kecamatan": "Wonocolo"
+  },
+  {
+    "kode": "JPL-82",
+    "nama": "Perlintasan Rel KA #92",
+    "osm_id": 4985898522,
+    "delay_menit": 10.0,
+    "lat": -7.271594,
+    "lon": 112.751595,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-83",
+    "nama": "Perlintasan Rel KA #93",
+    "osm_id": 4985898524,
+    "delay_menit": 10.0,
+    "lat": -7.267828,
+    "lon": 112.751942,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-84",
+    "nama": "Perlintasan Rel KA #94",
+    "osm_id": 4985898525,
+    "delay_menit": 10.0,
+    "lat": -7.283434,
+    "lon": 112.749035,
+    "kecamatan": "Gubeng"
+  },
+  {
+    "kode": "JPL-85",
+    "nama": "Perlintasan Rel KA #95",
+    "osm_id": 4985898535,
+    "delay_menit": 10.0,
+    "lat": -7.29609,
+    "lon": 112.743849,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-86",
+    "nama": "Perlintasan Rel KA #96",
+    "osm_id": 4985898537,
+    "delay_menit": 10.0,
+    "lat": -7.300075,
+    "lon": 112.740846,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-87",
+    "nama": "Perlintasan Rel KA #97",
+    "osm_id": 4985922095,
+    "delay_menit": 10.0,
+    "lat": -7.256117,
+    "lon": 112.752799,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-88",
+    "nama": "Perlintasan Rel KA #98",
+    "osm_id": 4985922102,
+    "delay_menit": 10.0,
+    "lat": -7.24911,
+    "lon": 112.753257,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-89",
+    "nama": "Perlintasan Rel KA #99",
+    "osm_id": 4985922119,
+    "delay_menit": 10.0,
+    "lat": -7.244534,
+    "lon": 112.751616,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-90",
+    "nama": "Perlintasan Rel KA #100",
+    "osm_id": 4985922120,
+    "delay_menit": 10.0,
+    "lat": -7.244488,
+    "lon": 112.751558,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-91",
+    "nama": "Perlintasan Rel KA #101",
+    "osm_id": 4985922250,
+    "delay_menit": 10.0,
+    "lat": -7.242019,
+    "lon": 112.756821,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-92",
+    "nama": "Perlintasan Rel KA #102",
+    "osm_id": 4985922251,
+    "delay_menit": 10.0,
+    "lat": -7.241905,
+    "lon": 112.75686,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-93",
+    "nama": "Perlintasan Rel KA #103",
+    "osm_id": 4985922254,
+    "delay_menit": 10.0,
+    "lat": -7.241968,
+    "lon": 112.757066,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-94",
+    "nama": "Perlintasan Rel KA #104",
+    "osm_id": 4985933284,
+    "delay_menit": 10.0,
+    "lat": -7.235933,
+    "lon": 112.755067,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-95",
+    "nama": "Perlintasan Rel KA #105",
+    "osm_id": 4985957994,
+    "delay_menit": 10.0,
+    "lat": -7.300783,
+    "lon": 112.740276,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-96",
+    "nama": "Perlintasan Rel KA #109",
+    "osm_id": 5009827921,
+    "delay_menit": 10.0,
+    "lat": -7.343177,
+    "lon": 112.729454,
+    "kecamatan": "Gayungan"
+  },
+  {
+    "kode": "JPL-97",
+    "nama": "Perlintasan Rel KA #110",
+    "osm_id": 5231879431,
+    "delay_menit": 10.0,
+    "lat": -7.255995,
+    "lon": 112.752807,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-98",
+    "nama": "Perlintasan Rel KA #114",
+    "osm_id": 5472974969,
+    "delay_menit": 10.0,
+    "lat": -7.253292,
+    "lon": 112.720372,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-99",
+    "nama": "Perlintasan Rel KA #115",
+    "osm_id": 5472974970,
+    "delay_menit": 10.0,
+    "lat": -7.253295,
+    "lon": 112.720478,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-100",
+    "nama": "Perlintasan Rel KA #116",
+    "osm_id": 5539027841,
+    "delay_menit": 10.0,
+    "lat": -7.236745,
+    "lon": 112.620962,
+    "kecamatan": "Pakal"
+  },
+  {
+    "kode": "JPL-101",
+    "nama": "Perlintasan Rel KA #117",
+    "osm_id": 5539088360,
+    "delay_menit": 10.0,
+    "lat": -7.223626,
+    "lon": 112.749252,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-102",
+    "nama": "Perlintasan Rel KA #118",
+    "osm_id": 5563456102,
+    "delay_menit": 10.0,
+    "lat": -7.249534,
+    "lon": 112.751729,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-103",
+    "nama": "Perlintasan Rel KA #119",
+    "osm_id": 5563456136,
+    "delay_menit": 10.0,
+    "lat": -7.249568,
+    "lon": 112.752112,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-104",
+    "nama": "Perlintasan Rel KA #120",
+    "osm_id": 5563456286,
+    "delay_menit": 10.0,
+    "lat": -7.249532,
+    "lon": 112.751715,
+    "kecamatan": "Genteng"
+  },
+  {
+    "kode": "JPL-105",
+    "nama": "Perlintasan Rel KA #121",
+    "osm_id": 5577747344,
+    "delay_menit": 10.0,
+    "lat": -7.253126,
+    "lon": 112.716117,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-106",
+    "nama": "Perlintasan Rel KA #122",
+    "osm_id": 5587330995,
+    "delay_menit": 10.0,
+    "lat": -7.260675,
+    "lon": 112.753389,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-107",
+    "nama": "Perlintasan Rel KA #123",
+    "osm_id": 5587331001,
+    "delay_menit": 10.0,
+    "lat": -7.25996,
+    "lon": 112.753112,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-108",
+    "nama": "Perlintasan Rel KA #127",
+    "osm_id": 6086132606,
+    "delay_menit": 10.0,
+    "lat": -7.306932,
+    "lon": 112.73514,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-109",
+    "nama": "Perlintasan Rel KA #134",
+    "osm_id": 7229682000,
+    "delay_menit": 10.0,
+    "lat": -7.250829,
+    "lon": 112.72782,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-110",
+    "nama": "Perlintasan Rel KA #135",
+    "osm_id": 7229682001,
+    "delay_menit": 10.0,
+    "lat": -7.250802,
+    "lon": 112.727796,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-111",
+    "nama": "Perlintasan Rel KA #136",
+    "osm_id": 7290065868,
+    "delay_menit": 10.0,
+    "lat": -7.336887,
+    "lon": 112.711378,
+    "kecamatan": "Jambangan"
+  },
+  {
+    "kode": "JPL-112",
+    "nama": "Perlintasan Rel KA #137",
+    "osm_id": 7484387957,
+    "delay_menit": 10.0,
+    "lat": -7.24608,
+    "lon": 112.643729,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-113",
+    "nama": "Perlintasan Rel KA #138",
+    "osm_id": 7484387959,
+    "delay_menit": 10.0,
+    "lat": -7.245689,
+    "lon": 112.642618,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-114",
+    "nama": "Perlintasan Rel KA #139",
+    "osm_id": 7484387961,
+    "delay_menit": 10.0,
+    "lat": -7.245476,
+    "lon": 112.64189,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-115",
+    "nama": "Perlintasan Rel KA #140",
+    "osm_id": 7549027899,
+    "delay_menit": 10.0,
+    "lat": -7.252904,
+    "lon": 112.714018,
+    "kecamatan": "Asem Rowo"
+  },
+  {
+    "kode": "JPL-116",
+    "nama": "Perlintasan Rel KA #141",
+    "osm_id": 7549027908,
+    "delay_menit": 10.0,
+    "lat": -7.251363,
+    "lon": 112.710631,
+    "kecamatan": "Asem Rowo"
+  },
+  {
+    "kode": "JPL-117",
+    "nama": "Perlintasan Rel KA #142",
+    "osm_id": 7549027942,
+    "delay_menit": 10.0,
+    "lat": -7.25731,
+    "lon": 112.680751,
+    "kecamatan": "Tandes"
+  },
+  {
+    "kode": "JPL-118",
+    "nama": "Perlintasan Rel KA #143",
+    "osm_id": 7549027943,
+    "delay_menit": 10.0,
+    "lat": -7.257217,
+    "lon": 112.680418,
+    "kecamatan": "Tandes"
+  },
+  {
+    "kode": "JPL-119",
+    "nama": "Perlintasan Rel KA #144",
+    "osm_id": 7549027948,
+    "delay_menit": 10.0,
+    "lat": -7.255146,
+    "lon": 112.672803,
+    "kecamatan": "Tandes"
+  },
+  {
+    "kode": "JPL-120",
+    "nama": "Perlintasan Rel KA #145",
+    "osm_id": 7549027986,
+    "delay_menit": 10.0,
+    "lat": -7.246118,
+    "lon": 112.643718,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-121",
+    "nama": "Perlintasan Rel KA #146",
+    "osm_id": 7549027987,
+    "delay_menit": 10.0,
+    "lat": -7.24573,
+    "lon": 112.642607,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-122",
+    "nama": "Perlintasan Rel KA #147",
+    "osm_id": 7549027989,
+    "delay_menit": 10.0,
+    "lat": -7.24334,
+    "lon": 112.635835,
+    "kecamatan": "Benowo"
+  },
+  {
+    "kode": "JPL-123",
+    "nama": "Perlintasan Rel KA #148",
+    "osm_id": 7549027993,
+    "delay_menit": 10.0,
+    "lat": -7.236782,
+    "lon": 112.62095,
+    "kecamatan": "Pakal"
+  },
+  {
+    "kode": "JPL-124",
+    "nama": "Perlintasan Rel KA #149",
+    "osm_id": 7549027998,
+    "delay_menit": 10.0,
+    "lat": -7.233517,
+    "lon": 112.608847,
+    "kecamatan": "Pakal"
+  },
+  {
+    "kode": "JPL-125",
+    "nama": "Perlintasan Rel KA #153",
+    "osm_id": 7700420556,
+    "delay_menit": 10.0,
+    "lat": -7.234102,
+    "lon": 112.755535,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-126",
+    "nama": "Perlintasan Rel KA #154",
+    "osm_id": 7700420560,
+    "delay_menit": 10.0,
+    "lat": -7.234213,
+    "lon": 112.755502,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-127",
+    "nama": "Perlintasan Rel KA #155",
+    "osm_id": 7809176966,
+    "delay_menit": 10.0,
+    "lat": -7.222598,
+    "lon": 112.733608,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-128",
+    "nama": "Perlintasan Rel KA #156",
+    "osm_id": 7809182661,
+    "delay_menit": 10.0,
+    "lat": -7.211408,
+    "lon": 112.723531,
+    "kecamatan": "Krembangan"
+  },
+  {
+    "kode": "JPL-129",
+    "nama": "Perlintasan Rel KA #157",
+    "osm_id": 7809182664,
+    "delay_menit": 10.0,
+    "lat": -7.212077,
+    "lon": 112.723281,
+    "kecamatan": "Krembangan"
+  },
+  {
+    "kode": "JPL-130",
+    "nama": "Perlintasan Rel KA #158",
+    "osm_id": 7809182666,
+    "delay_menit": 10.0,
+    "lat": -7.212368,
+    "lon": 112.723259,
+    "kecamatan": "Krembangan"
+  },
+  {
+    "kode": "JPL-131",
+    "nama": "Perlintasan Rel KA #159",
+    "osm_id": 7809182678,
+    "delay_menit": 10.0,
+    "lat": -7.210011,
+    "lon": 112.728121,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-132",
+    "nama": "Perlintasan Rel KA #160",
+    "osm_id": 7809182679,
+    "delay_menit": 10.0,
+    "lat": -7.210065,
+    "lon": 112.728128,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-133",
+    "nama": "Perlintasan Rel KA #161",
+    "osm_id": 8229977483,
+    "delay_menit": 10.0,
+    "lat": -7.327203,
+    "lon": 112.731801,
+    "kecamatan": "Wonocolo"
+  },
+  {
+    "kode": "JPL-134",
+    "nama": "Perlintasan Rel KA #162",
+    "osm_id": 8384924582,
+    "delay_menit": 10.0,
+    "lat": -7.246033,
+    "lon": 112.732609,
+    "kecamatan": "Bubutan"
+  },
+  {
+    "kode": "JPL-135",
+    "nama": "Perlintasan Rel KA #166",
+    "osm_id": 10993964810,
+    "delay_menit": 10.0,
+    "lat": -7.209596,
+    "lon": 112.731846,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-136",
+    "nama": "Perlintasan Rel KA #167",
+    "osm_id": 11075043590,
+    "delay_menit": 10.0,
+    "lat": -7.243481,
+    "lon": 112.747511,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-137",
+    "nama": "Perlintasan Rel KA #168",
+    "osm_id": 11075043591,
+    "delay_menit": 10.0,
+    "lat": -7.243441,
+    "lon": 112.747192,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-138",
+    "nama": "Perlintasan Rel KA #169",
+    "osm_id": 11075043599,
+    "delay_menit": 10.0,
+    "lat": -7.243527,
+    "lon": 112.747513,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-139",
+    "nama": "Perlintasan Rel KA #179",
+    "osm_id": 12216856393,
+    "delay_menit": 10.0,
+    "lat": -7.300788,
+    "lon": 112.740296,
+    "kecamatan": "Wonokromo"
+  },
+  {
+    "kode": "JPL-140",
+    "nama": "Perlintasan Rel KA #182",
+    "osm_id": 13728003804,
+    "delay_menit": 10.0,
+    "lat": -7.262185,
+    "lon": 112.753902,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-141",
+    "nama": "Perlintasan Rel KA #183",
+    "osm_id": 13728003809,
+    "delay_menit": 10.0,
+    "lat": -7.262059,
+    "lon": 112.753904,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-142",
+    "nama": "Perlintasan Rel KA #184",
+    "osm_id": 13728003810,
+    "delay_menit": 10.0,
+    "lat": -7.262092,
+    "lon": 112.753902,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-143",
+    "nama": "Perlintasan Rel KA #185",
+    "osm_id": 13728003811,
+    "delay_menit": 10.0,
+    "lat": -7.262137,
+    "lon": 112.753902,
+    "kecamatan": "Tambaksari"
+  },
+  {
+    "kode": "JPL-144",
+    "nama": "Perlintasan Rel KA #186",
+    "osm_id": 13728053490,
+    "delay_menit": 10.0,
+    "lat": -7.235844,
+    "lon": 112.755268,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-145",
+    "nama": "Perlintasan Rel KA #187",
+    "osm_id": 13728309207,
+    "delay_menit": 10.0,
+    "lat": -7.235808,
+    "lon": 112.755331,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-146",
+    "nama": "Perlintasan Rel KA #188",
+    "osm_id": 13728309208,
+    "delay_menit": 10.0,
+    "lat": -7.235739,
+    "lon": 112.755633,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-147",
+    "nama": "Perlintasan Rel KA #189",
+    "osm_id": 13728309209,
+    "delay_menit": 10.0,
+    "lat": -7.235705,
+    "lon": 112.755725,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-148",
+    "nama": "Perlintasan Rel KA #190",
+    "osm_id": 13728309210,
+    "delay_menit": 10.0,
+    "lat": -7.23572,
+    "lon": 112.755683,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-149",
+    "nama": "Perlintasan Rel KA #191",
+    "osm_id": 13728309211,
+    "delay_menit": 10.0,
+    "lat": -7.235675,
+    "lon": 112.755806,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-150",
+    "nama": "Perlintasan Rel KA #192",
+    "osm_id": 13728309212,
+    "delay_menit": 10.0,
+    "lat": -7.235639,
+    "lon": 112.755902,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-151",
+    "nama": "Perlintasan Rel KA #193",
+    "osm_id": 13728309213,
+    "delay_menit": 10.0,
+    "lat": -7.235656,
+    "lon": 112.755857,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-152",
+    "nama": "Perlintasan Rel KA #194",
+    "osm_id": 13728309214,
+    "delay_menit": 10.0,
+    "lat": -7.235602,
+    "lon": 112.756001,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-153",
+    "nama": "Perlintasan Rel KA #195",
+    "osm_id": 13728309215,
+    "delay_menit": 10.0,
+    "lat": -7.235613,
+    "lon": 112.755972,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-154",
+    "nama": "Perlintasan Rel KA #196",
+    "osm_id": 13728309216,
+    "delay_menit": 10.0,
+    "lat": -7.235596,
+    "lon": 112.756017,
+    "kecamatan": "Simokerto"
+  },
+  {
+    "kode": "JPL-155",
+    "nama": "Perlintasan Rel KA #197",
+    "osm_id": 13728329679,
+    "delay_menit": 10.0,
+    "lat": -7.228325,
+    "lon": 112.753524,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-156",
+    "nama": "Perlintasan Rel KA #198",
+    "osm_id": 13728516289,
+    "delay_menit": 10.0,
+    "lat": -7.221607,
+    "lon": 112.746504,
+    "kecamatan": "Semampir"
+  },
+  {
+    "kode": "JPL-157",
+    "nama": "Perlintasan Rel KA #199",
+    "osm_id": 13728618340,
+    "delay_menit": 10.0,
+    "lat": -7.209554,
+    "lon": 112.731866,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-158",
+    "nama": "Perlintasan Rel KA #200",
+    "osm_id": 13728618341,
+    "delay_menit": 10.0,
+    "lat": -7.209536,
+    "lon": 112.731789,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-159",
+    "nama": "Perlintasan Rel KA #201",
+    "osm_id": 13728618363,
+    "delay_menit": 10.0,
+    "lat": -7.218697,
+    "lon": 112.735412,
+    "kecamatan": "Pabean Cantian"
+  },
+  {
+    "kode": "JPL-160",
+    "nama": "Perlintasan Rel KA #202",
+    "osm_id": 13728618364,
+    "delay_menit": 10.0,
+    "lat": -7.217632,
+    "lon": 112.735452,
+    "kecamatan": "Pabean Cantian"
+  }
+]

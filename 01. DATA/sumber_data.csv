@@ -1,0 +1,6 @@
+kode_sumber,nama_file_lokal,instansi_penyedia,tautan_akses,tanggal_unduh,sistem_koordinat,lisensi
+SRC01,wilayah_kecamatan.geojson,OpenStreetMap Contributors (via Overpass Turbo),https://overpass-turbo.eu/,2026-11-26,EPSG:4326,Open Database License (ODbL)
+SRC02,jaringan_jalan_utama.geojson,OpenStreetMap Contributors (via Overpass Turbo),https://overpass-turbo.eu/,2026-11-26,EPSG:4326,Open Database License (ODbL)
+SRC03,rumah_sakit.geojson,Kementerian Kesehatan RI (Direktorat Jenderal Pelayanan Kesehatan),https://sirs.kemkes.go.id/fo/,2026-11-26,EPSG:4326,Data Publik Pemerintah RI (Atribusi Kemenkes RI)
+SRC04,bottleneck_rel_ka.json,OpenStreetMap Contributors (via Overpass Turbo),https://overpass-turbo.eu/,2026-11-26,EPSG:4326,Open Database License (ODbL)
+SRC05,road_graph.json,OpenStreetMap Contributors (Hasil Olahan Kelompok),https://overpass-turbo.eu/,2026-11-26,EPSG:4326,Open Database License (ODbL)
