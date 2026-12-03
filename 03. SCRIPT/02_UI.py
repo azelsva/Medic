@@ -1097,7 +1097,7 @@ def build_app_ui(
         ui.div(
             ui.div(
                 ui.div(
-                    ui.tags.h3("Endpoint GeoServer WMS / WFS Terpublikasi", style="color:var(--color-deep-teal);margin-bottom:12px;"),
+                    ui.tags.h3("GeoServer WMS / WFS Terpublikasi", style="color:var(--color-deep-teal);margin-bottom:12px;"),
                     ui.div(
                         ui.div(
                             ui.div(
