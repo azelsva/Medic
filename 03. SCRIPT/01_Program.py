@@ -41,7 +41,15 @@ for _env_path in (ROOT_DIR / ".env", SCRIPT_DIR / ".env"):
                 _k, _v = _line.split("=", 1)
                 os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
-GEOSERVER_BASE_URL = os.getenv("GEOSERVER_BASE_URL", "http://localhost:8080/geoserver/Geomedis")
+GEOSERVER_BASE_URL = os.getenv("GEOSERVER_BASE_URL", "").strip()
+
+
+def _resolve_geoserver_url(request: Request) -> str:
+    if GEOSERVER_BASE_URL:
+        return GEOSERVER_BASE_URL.rstrip("/")
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme or "http").split(",")[0].strip()
+    host = request.headers.get("x-forwarded-host", request.headers.get("host", request.url.netloc)).split(",")[0].strip()
+    return f"{proto}://{host}/geoserver/Geomedis"
 
 _ui_spec = spec_from_file_location("ui_module", SCRIPT_DIR / "02_UI.py")
 assert _ui_spec is not None and _ui_spec.loader is not None
@@ -1510,7 +1518,7 @@ def app_ui(request: Request):
     return ui_mod.build_app_ui(
         initial_page=initial_page,
         map_payload=map_payload,
-        geoserver_url=GEOSERVER_BASE_URL,
+        geoserver_url=_resolve_geoserver_url(request),
         dataset_metadata=_build_dataset_metadata(),
     )
 
@@ -1820,6 +1828,195 @@ async def _ep_api_export_pdf(request: Request) -> Response:
     )
 
 
+_OGC_LAYERS: dict[str, tuple[str, str]] = {
+    "rumah_sakit": ("Sebaran Rumah Sakit Surabaya", "PointPropertyType"),
+    "titik_bottleneck": ("Titik Bottleneck Perlintasan Rel KA", "PointPropertyType"),
+    "wilayah_kecamatan": ("Batas Administrasi Kecamatan Surabaya", "MultiPolygonPropertyType"),
+    "jaringan_jalan": ("Jaringan Jalan Utama Surabaya", "MultiLineStringPropertyType"),
+    "rel_ka": ("Jalur Rel Kereta Api Surabaya (RBI 25K)", "MultiLineStringPropertyType"),
+}
+
+
+def _ogc_param(request: Request, name: str, default: str = "") -> str:
+    for k, v in request.query_params.items():
+        if k.lower() == name.lower():
+            return v
+    return default
+
+
+def _gml_geom(geom: dict[str, Any]) -> str:
+    gtype = geom.get("type", "")
+    coords = geom.get("coordinates", [])
+
+    def _pts(seq) -> str:
+        return " ".join(f"{pt[0]} {pt[1]}" for pt in seq)
+
+    if gtype == "Point":
+        return f'<gml:Point srsName="EPSG:4326"><gml:pos>{coords[0]} {coords[1]}</gml:pos></gml:Point>'
+    if gtype == "LineString":
+        return f'<gml:LineString srsName="EPSG:4326"><gml:posList>{_pts(coords)}</gml:posList></gml:LineString>'
+    if gtype == "MultiLineString":
+        members = "".join(f"<gml:lineStringMember><gml:LineString><gml:posList>{_pts(ln)}</gml:posList></gml:LineString></gml:lineStringMember>" for ln in coords)
+        return f'<gml:MultiLineString srsName="EPSG:4326">{members}</gml:MultiLineString>'
+    if gtype == "Polygon":
+        ext = f"<gml:exterior><gml:LinearRing><gml:posList>{_pts(coords[0])}</gml:posList></gml:LinearRing></gml:exterior>"
+        return f'<gml:Polygon srsName="EPSG:4326">{ext}</gml:Polygon>'
+    if gtype == "MultiPolygon":
+        members = "".join(
+            f"<gml:polygonMember><gml:Polygon><gml:exterior><gml:LinearRing><gml:posList>{_pts(poly[0])}</gml:posList></gml:LinearRing></gml:exterior></gml:Polygon></gml:polygonMember>"
+            for poly in coords if poly
+        )
+        return f'<gml:MultiPolygon srsName="EPSG:4326">{members}</gml:MultiPolygon>'
+    return ""
+
+
+async def _ep_ogc_wfs(request: Request) -> Response:
+    from xml.sax.saxutils import escape
+
+    req = _ogc_param(request, "request", "GetCapabilities").lower()
+    base = _resolve_geoserver_url(request)
+    wfs_url = f"{base}/wfs"
+
+    if req == "getcapabilities":
+        ft_xml = "".join(
+            f"""<FeatureType><Name>Geomedis:{name}</Name><Title>{escape(title)}</Title><DefaultSRS>EPSG:4326</DefaultSRS><OutputFormats><Format>application/json</Format><Format>text/xml; subtype=gml/3.1.1</Format></OutputFormats><ows:WGS84BoundingBox><ows:LowerCorner>112.50 -7.38</ows:LowerCorner><ows:UpperCorner>112.88 -7.12</ows:UpperCorner></ows:WGS84BoundingBox></FeatureType>"""
+            for name, (title, _) in _OGC_LAYERS.items()
+        )
+        xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<wfs:WFS_Capabilities version="1.1.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:ows="http://www.opengis.net/ows" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:Geomedis="http://geomedis.surabaya">
+  <ows:ServiceIdentification><ows:Title>GeoMedis Surabaya WFS</ows:Title><ows:ServiceType>WFS</ows:ServiceType><ows:ServiceTypeVersion>1.1.0</ows:ServiceTypeVersion></ows:ServiceIdentification>
+  <ows:OperationsMetadata>
+    <ows:Operation name="GetCapabilities"><ows:DCP><ows:HTTP><ows:Get xlink:href="{escape(wfs_url)}"/></ows:HTTP></ows:DCP></ows:Operation>
+    <ows:Operation name="DescribeFeatureType"><ows:DCP><ows:HTTP><ows:Get xlink:href="{escape(wfs_url)}"/></ows:HTTP></ows:DCP></ows:Operation>
+    <ows:Operation name="GetFeature"><ows:DCP><ows:HTTP><ows:Get xlink:href="{escape(wfs_url)}"/></ows:HTTP></ows:DCP><ows:Parameter name="outputFormat"><ows:Value>application/json</ows:Value><ows:Value>text/xml; subtype=gml/3.1.1</ows:Value></ows:Parameter></ows:Operation>
+  </ows:OperationsMetadata>
+  <FeatureTypeList>{ft_xml}</FeatureTypeList>
+</wfs:WFS_Capabilities>"""
+        return Response(content=xml, media_type="text/xml; charset=utf-8")
+
+    raw_type = (_ogc_param(request, "typeName") or _ogc_param(request, "typeNames") or "rumah_sakit").split(",")[0]
+    layer = raw_type.split(":")[-1]
+    if layer not in _OGC_LAYERS:
+        return Response(content=f"Unknown layer: {layer}", status_code=400)
+
+    if req == "describefeaturetype":
+        _, gml_prop = _OGC_LAYERS[layer]
+        xsd = f"""<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml" xmlns:Geomedis="http://geomedis.surabaya" targetNamespace="http://geomedis.surabaya" elementFormDefault="qualified">
+  <xsd:import namespace="http://www.opengis.net/gml" schemaLocation="http://schemas.opengis.net/gml/3.1.1/base/gml.xsd"/>
+  <xsd:element name="{layer}" type="Geomedis:{layer}Type" substitutionGroup="gml:_Feature"/>
+  <xsd:complexType name="{layer}Type"><xsd:complexContent><xsd:extension base="gml:AbstractFeatureType"><xsd:sequence>
+    <xsd:element name="geom" type="gml:{gml_prop}" minOccurs="0"/>
+  </xsd:sequence></xsd:extension></xsd:complexContent></xsd:complexType>
+</xsd:schema>"""
+        return Response(content=xsd, media_type="text/xml; charset=utf-8")
+
+    fc = _build_dataset_geojson(layer) or {"type": "FeatureCollection", "features": []}
+    fmt = _ogc_param(request, "outputFormat", "").lower()
+    if "json" in fmt:
+        return JSONResponse(fc)
+
+    max_f = int(_ogc_param(request, "maxFeatures") or _ogc_param(request, "count") or "0")
+    feats = fc.get("features", [])[:max_f] if max_f > 0 else fc.get("features", [])
+    members = []
+    for idx, feat in enumerate(feats, start=1):
+        props_xml = "".join(f"<Geomedis:{k}>{escape(str(v))}</Geomedis:{k}>" for k, v in (feat.get("properties") or {}).items() if v is not None)
+        g_xml = _gml_geom(feat.get("geometry") or {})
+        members.append(f'<gml:featureMember><Geomedis:{layer} gml:id="{layer}.{idx}">{props_xml}<Geomedis:geom>{g_xml}</Geomedis:geom></Geomedis:{layer}></gml:featureMember>')
+    gml = f'<?xml version="1.0" encoding="UTF-8"?><wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs" xmlns:gml="http://www.opengis.net/gml" xmlns:Geomedis="http://geomedis.surabaya">{"".join(members)}</wfs:FeatureCollection>'
+    return Response(content=gml, media_type="text/xml; charset=utf-8")
+
+
+async def _ep_ogc_wms(request: Request) -> Response:
+    from xml.sax.saxutils import escape
+
+    req = _ogc_param(request, "request", "GetCapabilities").lower()
+    base = _resolve_geoserver_url(request)
+    wms_url = f"{base}/wms"
+
+    if req == "getcapabilities":
+        layers_xml = "".join(
+            f"""<Layer queryable="1"><Name>Geomedis:{name}</Name><Title>{escape(title)}</Title><CRS>CRS:84</CRS><CRS>EPSG:4326</CRS><CRS>EPSG:3857</CRS><EX_GeographicBoundingBox><westBoundLongitude>112.50</westBoundLongitude><eastBoundLongitude>112.88</eastBoundLongitude><southBoundLatitude>-7.38</southBoundLatitude><northBoundLatitude>-7.12</northBoundLatitude></EX_GeographicBoundingBox></Layer>"""
+            for name, (title, _) in _OGC_LAYERS.items()
+        )
+        xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<WMS_Capabilities version="1.3.0" xmlns="http://www.opengis.net/wms" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <Service><Name>WMS</Name><Title>GeoMedis Surabaya WMS</Title></Service>
+  <Capability>
+    <Request>
+      <GetCapabilities><Format>text/xml</Format><DCPType><HTTP><Get><OnlineResource xlink:type="simple" xlink:href="{escape(wms_url)}"/></Get></HTTP></DCPType></GetCapabilities>
+      <GetMap><Format>image/png</Format><DCPType><HTTP><Get><OnlineResource xlink:type="simple" xlink:href="{escape(wms_url)}"/></Get></HTTP></DCPType></GetMap>
+    </Request>
+    <Layer><Title>GeoMedis Surabaya</Title><CRS>CRS:84</CRS><CRS>EPSG:4326</CRS><CRS>EPSG:3857</CRS>{layers_xml}</Layer>
+  </Capability>
+</WMS_Capabilities>"""
+        return Response(content=xml, media_type="text/xml; charset=utf-8")
+
+    if req == "getmap":
+        from PIL import Image, ImageDraw
+        from pyproj import Transformer
+
+        w = max(64, min(2048, int(_ogc_param(request, "width", "512"))))
+        h = max(64, min(2048, int(_ogc_param(request, "height", "512"))))
+        crs = (_ogc_param(request, "crs") or _ogc_param(request, "srs") or "EPSG:4326").upper()
+        bbox = [float(x) for x in (_ogc_param(request, "bbox", "112.55,-7.36,112.85,-7.18")).split(",")]
+        # WMS 1.3.0 EPSG:4326 uses lat,lon axis order (ymin,xmin,ymax,xmax)
+        if crs == "EPSG:4326" and _ogc_param(request, "version", "1.3.0").startswith("1.3"):
+            ymin, xmin, ymax, xmax = bbox
+        else:
+            xmin, ymin, xmax, ymax = bbox
+        if crs == "EPSG:3857":
+            tr = Transformer.from_crs("EPSG:3857", "EPSG:4326", always_xy=True)
+            xmin, ymin = tr.transform(xmin, ymin)
+            xmax, ymax = tr.transform(xmax, ymax)
+
+        dx = (xmax - xmin) or 1e-6
+        dy = (ymax - ymin) or 1e-6
+
+        def _px(lon: float, lat: float) -> tuple[float, float]:
+            return ((lon - xmin) / dx * w, (ymax - lat) / dy * h)
+
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(img, "RGBA")
+        req_layers = [s.split(":")[-1] for s in _ogc_param(request, "layers", "rumah_sakit").split(",") if s.strip()]
+        styles = {
+            "wilayah_kecamatan": ((18, 184, 176, 45), (25, 90, 95, 210), 2),
+            "jaringan_jalan": (None, (51, 65, 85, 190), 2),
+            "rel_ka": (None, (120, 53, 15, 230), 2),
+            "titik_bottleneck": ((186, 60, 40, 230), (255, 255, 255, 240), 4),
+            "rumah_sakit": ((25, 90, 95, 240), (255, 255, 255, 255), 5),
+        }
+        for lyr in req_layers:
+            if lyr not in styles:
+                continue
+            fill_c, stroke_c, sz = styles[lyr]
+            for feat in (_build_dataset_geojson(lyr) or {}).get("features", []):
+                g = feat.get("geometry") or {}
+                gt, gc = g.get("type"), g.get("coordinates") or []
+                if gt == "Point" and len(gc) >= 2:
+                    x, y = _px(gc[0], gc[1])
+                    draw.ellipse([x - sz, y - sz, x + sz, y + sz], fill=fill_c, outline=stroke_c, width=1)
+                elif gt in ("LineString", "MultiLineString"):
+                    for ln in ([gc] if gt == "LineString" else gc):
+                        if len(ln) >= 2:
+                            draw.line([_px(p[0], p[1]) for p in ln], fill=stroke_c, width=sz)
+                elif gt in ("Polygon", "MultiPolygon"):
+                    for poly in ([gc] if gt == "Polygon" else gc):
+                        if poly and len(poly[0]) >= 3:
+                            pts = [_px(p[0], p[1]) for p in poly[0]]
+                            draw.polygon(pts, fill=fill_c, outline=stroke_c)
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        return Response(content=buf.getvalue(), media_type="image/png")
+
+    return Response(content="Unsupported WMS request", status_code=400)
+
+
+async def _ep_ogc_ows(request: Request) -> Response:
+    svc = _ogc_param(request, "service", "WFS").upper()
+    return await (_ep_ogc_wms(request) if svc == "WMS" else _ep_ogc_wfs(request))
+
+
 async def _ep_strip_slash(request: Request) -> RedirectResponse:
     return RedirectResponse(url=request.url.path.rstrip("/"), status_code=302)
 
@@ -1843,6 +2040,9 @@ class GeoMedisShinyApp(App):
             Route("/api/export/dataset/{layer}", _ep_api_export_dataset, methods=["GET"]),
             Route("/api/export/geojson", _ep_api_export_geojson, methods=["GET"]),
             Route("/api/export/pdf", _ep_api_export_pdf, methods=["GET"]),
+            Route("/geoserver/Geomedis/wfs", _ep_ogc_wfs, methods=["GET", "POST"]),
+            Route("/geoserver/Geomedis/wms", _ep_ogc_wms, methods=["GET", "POST"]),
+            Route("/geoserver/Geomedis/ows", _ep_ogc_ows, methods=["GET", "POST"]),
         ]
         for p in page_paths:
             extra_routes.append(WebSocketRoute(f"{p}/websocket/", self._on_connect_cb))
