@@ -32,6 +32,15 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SCRIPT_DIR.parent
 DATA_DIR = ROOT_DIR / "01. DATA"
 LOGO_PATH = DATA_DIR / "Logo.png"
+
+for _env_path in (ROOT_DIR / ".env", SCRIPT_DIR / ".env"):
+    if _env_path.is_file():
+        for _line in _env_path.read_text(encoding="utf-8-sig").splitlines():
+            _line = _line.strip()
+            if _line and not _line.startswith("#") and "=" in _line:
+                _k, _v = _line.split("=", 1)
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
 GEOSERVER_BASE_URL = os.getenv("GEOSERVER_BASE_URL", "http://localhost:8080/geoserver/Geomedis")
 
 _ui_spec = spec_from_file_location("ui_module", SCRIPT_DIR / "02_UI.py")
@@ -84,9 +93,10 @@ def get_pg_connection(password_override: str | None = None):
             dbname=os.getenv("PGDATABASE", "geomedis_surabaya"),
             connect_timeout=2,
         )
-    except Exception:
+    except Exception as exc:
         if password_override is None:
             _PG_UNAVAILABLE_UNTIL = time.monotonic() + 30.0
+            print(f"[PostGIS] Fallback ke data statik ({exc})")
         return None
 
 
@@ -179,8 +189,35 @@ def get_jalan() -> dict[str, Any]:
                     }
             except Exception:
                 conn.close()
-        return load_json_data("jaringan_jalan_utama.geojson")
+        return load_json_data("jaringan_jalan_bernama.geojson")
     return _ttl_cache("jalan", 300.0, _load)
+
+
+def get_rel_ka() -> dict[str, Any]:
+    def _load() -> dict[str, Any]:
+        conn = get_pg_connection()
+        if conn is not None:
+            try:
+                with conn.cursor() as cur:
+                    cur.execute("SELECT nama_objek, fcode, remark, panjang_m, ST_AsGeoJSON(ST_Transform(geom, 4326)) FROM rel_ka;")
+                    rows = cur.fetchall()
+                conn.close()
+                if rows:
+                    return {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {
+                                "type": "Feature",
+                                "properties": {"NAMOBJ": r[0] or "", "FCODE": r[1] or "", "REMARK": r[2] or "Jalur Kereta Api", "panjang_m": float(r[3] or 0.0)},
+                                "geometry": json.loads(r[4]),
+                            }
+                            for r in rows
+                        ],
+                    }
+            except Exception:
+                conn.close()
+        return load_json_data("rel_ka.geojson")
+    return _ttl_cache("rel_ka", 300.0, _load)
 
 
 def get_bottlenecks() -> list[dict[str, Any]]:
@@ -302,33 +339,53 @@ def import_ke_postgis() -> None:
                 page_size=200,
             )
 
-            cur.execute("SELECT COUNT(*) FROM jaringan_jalan;")
-            if cur.fetchone()[0] == 0:
-                print("[4/4] Mengimpor jaringan_jalan (batch)...")
-                jalan_rows = [
-                    (
-                        feat.get("properties", {}).get("nama_jalan") or "",
-                        feat.get("properties", {}).get("kelas_jalan") or "Jalan Lokal",
-                        float(feat.get("properties", {}).get("panjang_m") or 0.0),
-                        json.dumps(feat["geometry"]),
-                    )
-                    for feat in load_json_data("jaringan_jalan_utama.geojson").get("features", [])
-                ]
-                execute_values(
-                    cur,
-                    "INSERT INTO jaringan_jalan (nama_jalan, kelas_jalan, panjang_m, geom) VALUES %s;",
-                    jalan_rows,
-                    template="(%s, %s, %s, ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326), 32749)), 2)))",
-                    page_size=500,
+            print("[4/5] Memperbarui jaringan_jalan (batch)...")
+            cur.execute("TRUNCATE TABLE jaringan_jalan RESTART IDENTITY;")
+            jalan_rows = [
+                (
+                    feat.get("properties", {}).get("nama_jalan") or "",
+                    feat.get("properties", {}).get("kelas_jalan") or "Jalan Lokal",
+                    float(feat.get("properties", {}).get("panjang_m") or 0.0),
+                    json.dumps(feat["geometry"]),
                 )
-                cur.execute("UPDATE jaringan_jalan SET panjang_m = ST_Length(geom) WHERE panjang_m = 0;")
+                for feat in load_json_data("jaringan_jalan_bernama.geojson").get("features", [])
+            ]
+            execute_values(
+                cur,
+                "INSERT INTO jaringan_jalan (nama_jalan, kelas_jalan, panjang_m, geom) VALUES %s;",
+                jalan_rows,
+                template="(%s, %s, %s, ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326), 32749)), 2)))",
+                page_size=500,
+            )
+            cur.execute("UPDATE jaringan_jalan SET panjang_m = ST_Length(geom) WHERE panjang_m = 0;")
+
+            print("[5/5] Memperbarui rel_ka (RBI 25K BIG)...")
+            cur.execute("TRUNCATE TABLE rel_ka RESTART IDENTITY;")
+            rel_rows = [
+                (
+                    feat.get("properties", {}).get("NAMOBJ") or "",
+                    feat.get("properties", {}).get("FCODE") or "CD02060080",
+                    feat.get("properties", {}).get("REMARK") or "Jalur Kereta Api",
+                    json.dumps(feat["geometry"]),
+                )
+                for feat in load_json_data("rel_ka.geojson").get("features", [])
+            ]
+            execute_values(
+                cur,
+                "INSERT INTO rel_ka (nama_objek, fcode, remark, geom) VALUES %s;",
+                rel_rows,
+                template="(%s, %s, %s, ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326), 32749)), 2)))",
+                page_size=200,
+            )
+            cur.execute("UPDATE rel_ka SET panjang_m = ST_Length(geom);")
 
             print("[Metadata] Memperbarui tabel dataset_metadata...")
             meta_seed = [
-                ("DS01", "rumah_sakit", "Titik (Point)", "Kemenkes RI / Faskes Kota Surabaya", "Lokasi tujuan RS rujukan, analisis jarak radius 5 km, dan join jumlah faskes per kecamatan."),
-                ("DS02", "titik_bottleneck", "Titik (Point)", "OpenStreetMap (Perlintasan Rel KA)", "Titik hambatan perlintasan kereta api sebidang (penalti waktu tempuh & deteksi radius 3 km)."),
-                ("DS03", "wilayah_kecamatan", "Poligon (MultiPolygon)", "BIG / Batas Administrasi Kota Surabaya", "Perhitungan luas wilayah (Ha) dan zonasi ketimpangan akses RS (Aman / Buffer / Risiko Tinggi)."),
-                ("DS04", "jaringan_jalan", "Garis (MultiLineString)", "OpenStreetMap / BIG", "Visualisasi koridor jalan utama Surabaya & dasar rute jaringan jalan riil (OSRM / pgRouting)."),
+                ("DS01", "rumah_sakit", "Titik (Point)", "Kemenkes RI", "Lokasi tujuan RS rujukan, analisis jarak radius 5 km, dan join jumlah faskes per kecamatan."),
+                ("DS02", "titik_bottleneck", "Titik (Point)", "OpenStreetMap (OSM)", "Titik hambatan perlintasan kereta api sebidang (penalti waktu tempuh & deteksi radius 3 km)."),
+                ("DS03", "wilayah_kecamatan", "Poligon (MultiPolygon)", "BIG 1:25.000 (INA-Geoportal)", "Perhitungan luas wilayah (Ha) dan zonasi ketimpangan akses RS (Aman / Buffer / Risiko Tinggi)."),
+                ("DS04", "jaringan_jalan", "Garis (MultiLineString)", "OSRM & INA-Geoportal (BIG 1:25.000)", "Visualisasi koridor jalan utama Surabaya dengan nama jalan lengkap & dasar rute jaringan jalan riil (OSRM)."),
+                ("DS05", "rel_ka", "Garis (MultiLineString)", "INA-Geoportal (BIG 1:25.000)", "Jaringan jalur rel kereta api resmi Kota Surabaya sebagai referensi koridor perkeretaapian & perlintasan."),
             ]
             for kode, table_name, tipe_geom, sumber, fungsi in meta_seed:
                 cur.execute(f"SELECT COUNT(*) FROM {table_name};")
@@ -681,6 +738,7 @@ def export_formal_map_pdf(
     basemap: str = "esri_street",
     show_kec: bool = True,
     show_jalan: bool = True,
+    show_rel_ka: bool = True,
     show_rs: bool = True,
     show_buffer: bool = True,
     show_bn: bool = True,
@@ -860,6 +918,26 @@ def export_formal_map_pdf(
         c.setFillAlpha(1.0)
         c.setStrokeAlpha(1.0)
 
+    # Layer Jalur Rel Kereta Api (RBI 25K BIG)
+    if show_rel_ka:
+        c.setStrokeColor(colors.HexColor("#78350F"))
+        c.setStrokeAlpha(0.85)
+        c.setLineWidth(0.9)
+        c.setDash(4, 2.5)
+        for feat in get_rel_ka().get("features", []):
+            geom = feat.get("geometry", {})
+            lines = [geom["coordinates"]] if geom.get("type") == "LineString" else geom.get("coordinates", [])
+            for line in lines:
+                if len(line) < 2:
+                    continue
+                p = c.beginPath()
+                p.moveTo(*proj(*line[0]))
+                for pt in line[1:]:
+                    p.lineTo(*proj(*pt))
+                c.drawPath(p, fill=0, stroke=1)
+        c.setDash()
+        c.setStrokeAlpha(1.0)
+
     # Layer Titik Bottleneck Rel KA
     if show_bn:
         for bn in get_bottlenecks():
@@ -1008,7 +1086,6 @@ def export_formal_map_pdf(
 
     # 3. Kotak Arah Utara & Skala Grafis
     y_scale_bot = y - 72
-    # Panah Utara
     nx, ny = sx0 + 46, y - 40
     c.setFont("Helvetica-Bold", 9)
     c.drawCentredString(nx, ny + 18, "U")
@@ -1020,7 +1097,6 @@ def export_formal_map_pdf(
     p_n.close()
     c.setFillColor(colors.black)
     c.drawPath(p_n, fill=1, stroke=1)
-    # Skala teks + bar
     meters_span = max(1.0, ux1 - ux0)
     paper_m = (map_w / 72.0) * 0.0254
     scale_denom = int(round((meters_span / paper_m) / 5000.0) * 5000)
@@ -1116,7 +1192,7 @@ def export_formal_map_pdf(
     y = ly - 10
     draw_divider(y)
 
-    # 6. Kotak Inset Peta (dengan grid geografis & kotak legenda seperti contoh)
+    # 6. Kotak Inset Peta
     y_inset_bot = y - 160
     c.setFont("Helvetica-Bold", 7.5)
     c.drawString(sx0 + 10, y - 13, "INSET PETA")
@@ -1155,7 +1231,6 @@ def export_formal_map_pdf(
             m = 0
         return f"{d}°{m:02d}'{hemi}"
 
-    # Grid geografis di dalam inset
     c.saveState()
     in_clip = c.beginPath()
     in_clip.rect(in_x, in_y, in_w, in_h)
@@ -1172,7 +1247,6 @@ def export_formal_map_pdf(
         _, gy = _inset_proj(112.5, glat)
         c.line(in_x, gy, in_x + in_w, gy)
     c.setStrokeAlpha(1.0)
-    # Kotak lokasi Surabaya pada inset
     rx0, ry0 = _inset_proj(min_lon, min_lat)
     rx1, ry1 = _inset_proj(max_lon, max_lat)
     c.setFillColor(colors.red)
@@ -1183,7 +1257,6 @@ def export_formal_map_pdf(
     c.setFillAlpha(1.0)
     c.restoreState()
 
-    # Bingkai inset & label koordinat bujur/lintang di pinggir inset
     c.setStrokeColor(colors.black)
     c.setLineWidth(0.8)
     c.rect(in_x, in_y, in_w, in_h, fill=0, stroke=1)
@@ -1208,7 +1281,6 @@ def export_formal_map_pdf(
         c.drawCentredString(0, 0, lbl)
         c.restoreState()
 
-    # Kotak legenda kecil di pojok kiri bawah inset
     c.setFillColor(colors.white)
     c.setStrokeColor(colors.black)
     c.setLineWidth(0.5)
@@ -1285,7 +1357,7 @@ def _build_dataset_metadata() -> list[dict[str, Any]]:
                         "rumah_sakit": ("Titik (Point)", "Lokasi tujuan RS rujukan, analisis jarak radius 5 km, dan join jumlah faskes per kecamatan."),
                         "titik_bottleneck": ("Titik (Point)", "Titik hambatan perlintasan kereta api sebidang (penalti waktu tempuh & deteksi radius 3 km)."),
                         "wilayah_kecamatan": ("Poligon (MultiPolygon)", "Perhitungan luas wilayah (Ha) dan zonasi ketimpangan akses RS (Aman / Buffer / Risiko Tinggi)."),
-                        "jaringan_jalan": ("Garis (MultiLineString)", "Visualisasi koridor jalan utama Surabaya & dasar rute jaringan jalan riil (OSRM / pgRouting)."),
+                        "jaringan_jalan": ("Garis (MultiLineString)", "Visualisasi koridor jalan utama Surabaya dengan nama jalan lengkap & dasar rute jaringan jalan riil (OSRM)."),
                     }
                     result = []
                     for nama, tipe, jumlah, crs_simpan, crs_tampil, sumber, fungsi in rows:
@@ -1312,7 +1384,7 @@ def _build_dataset_metadata() -> list[dict[str, Any]]:
                 "tipe": "Titik (Point)",
                 "jumlah": len(get_rumah_sakit().get("features", [])),
                 "crs": "EPSG:32749 -> 4326",
-                "sumber": "Kemenkes RI / Faskes Kota Surabaya",
+                "sumber": "Kemenkes RI",
                 "fungsi": "Lokasi tujuan RS rujukan, analisis jarak radius 5 km, dan join jumlah faskes per kecamatan.",
                 "download_url": "/api/export/dataset/rumah_sakit",
             },
@@ -1321,7 +1393,7 @@ def _build_dataset_metadata() -> list[dict[str, Any]]:
                 "tipe": "Titik (Point)",
                 "jumlah": len(get_bottlenecks()),
                 "crs": "EPSG:32749 -> 4326",
-                "sumber": "OpenStreetMap (Perlintasan Rel KA)",
+                "sumber": "OpenStreetMap (OSM)",
                 "fungsi": "Titik hambatan perlintasan kereta api sebidang (penalti waktu tempuh & deteksi radius 3 km).",
                 "download_url": "/api/export/dataset/titik_bottleneck",
             },
@@ -1330,7 +1402,7 @@ def _build_dataset_metadata() -> list[dict[str, Any]]:
                 "tipe": "Poligon (MultiPolygon)",
                 "jumlah": len(get_kecamatan().get("features", [])),
                 "crs": "EPSG:32749 -> 4326",
-                "sumber": "BIG / Batas Administrasi Kota Surabaya",
+                "sumber": "BIG 1:25.000 (INA-Geoportal)",
                 "fungsi": "Perhitungan luas wilayah (Ha) dan zonasi ketimpangan akses RS (Aman / Buffer / Risiko Tinggi).",
                 "download_url": "/api/export/dataset/wilayah_kecamatan",
             },
@@ -1339,9 +1411,18 @@ def _build_dataset_metadata() -> list[dict[str, Any]]:
                 "tipe": "Garis (MultiLineString)",
                 "jumlah": len(get_jalan().get("features", [])),
                 "crs": "EPSG:32749 -> 4326",
-                "sumber": "OpenStreetMap / BIG",
-                "fungsi": "Visualisasi koridor jalan utama Surabaya & dasar rute jaringan jalan riil (OSRM / pgRouting).",
+                "sumber": "OSRM & INA-Geoportal (BIG 1:25.000)",
+                "fungsi": "Visualisasi koridor jalan utama Surabaya dengan nama jalan lengkap & dasar rute jaringan jalan riil (OSRM).",
                 "download_url": "/api/export/dataset/jaringan_jalan",
+            },
+            {
+                "layer": "rel_ka",
+                "tipe": "Garis (MultiLineString)",
+                "jumlah": len(get_rel_ka().get("features", [])),
+                "crs": "EPSG:32749 -> 4326",
+                "sumber": "INA-Geoportal (BIG 1:25.000)",
+                "fungsi": "Jaringan jalur rel kereta api resmi Kota Surabaya sebagai referensi koridor perkeretaapian & perlintasan.",
+                "download_url": "/api/export/dataset/rel_ka",
             },
         ]
 
@@ -1389,6 +1470,8 @@ def _build_dataset_geojson(layer: str) -> dict[str, Any] | None:
         return get_kecamatan()
     if layer == "jaringan_jalan":
         return get_jalan()
+    if layer == "rel_ka":
+        return get_rel_ka()
     if layer == "titik_bottleneck":
         return {
             "type": "FeatureCollection",
@@ -1418,6 +1501,7 @@ def app_ui(request: Request):
         "kecamatan": get_kecamatan(),
         "rumah_sakit": get_rumah_sakit(),
         "jaringan_jalan": get_jalan(),
+        "rel_ka": get_rel_ka(),
         "bottlenecks": get_bottlenecks(),
     }
     return ui_mod.build_app_ui(
@@ -1497,6 +1581,7 @@ def server(input: Inputs, output: Outputs, session: Session):
             basemap=str(state.get("basemap") or "esri_street"),
             show_kec=bool(state.get("show_kec", True)),
             show_jalan=bool(state.get("show_jalan", True)),
+            show_rel_ka=bool(state.get("show_rel_ka", True)),
             show_rs=bool(state.get("show_rs", True)),
             show_buffer=bool(state.get("show_buffer", True)),
             show_bn=bool(state.get("show_bn", True)),
@@ -1716,6 +1801,7 @@ async def _ep_api_export_pdf(request: Request) -> Response:
         basemap=request.query_params.get("basemap", "esri_street"),
         show_kec=_q_bool(request, "show_kec", True),
         show_jalan=_q_bool(request, "show_jalan", True),
+        show_rel_ka=_q_bool(request, "show_rel_ka", True),
         show_rs=_q_bool(request, "show_rs", True),
         show_buffer=_q_bool(request, "show_buffer", True),
         show_bn=_q_bool(request, "show_bn", True),
