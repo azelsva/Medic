@@ -23,7 +23,7 @@ from typing import Any
 from shiny import App, Inputs, Outputs, Session, reactive, render, ui as shiny_ui
 from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response
-from starlette.routing import Route, WebSocketRoute
+from starlette.routing import BaseRoute, Route, WebSocketRoute
 
 # ==============================================================================
 # 1. KONFIGURASI PATH & PEMUATAN UI (02_UI.py)
@@ -389,7 +389,8 @@ def import_ke_postgis() -> None:
             ]
             for kode, table_name, tipe_geom, sumber, fungsi in meta_seed:
                 cur.execute(f"SELECT COUNT(*) FROM {table_name};")
-                cnt = int(cur.fetchone()[0])
+                row_cnt = cur.fetchone()
+                cnt = int(row_cnt[0]) if row_cnt else 0
                 cur.execute(
                     """
                     INSERT INTO dataset_metadata (kode_dataset, nama_dataset, tipe_geometri, sumber_instansi, crs_penyimpanan, crs_tampilan, jumlah_fitur, fungsi, terakhir_diperbarui)
@@ -413,8 +414,10 @@ def import_ke_postgis() -> None:
                     (SELECT COUNT(*) FROM rumah_sakit WHERE ST_SRID(geom) <> 32749),
                     (SELECT COUNT(*) FROM rumah_sakit WHERE kecamatan_id IS NULL);
             """)
-            inv_kec, inv_jalan, bad_srid, orphan_rs = cur.fetchone()
-            print(f"[Validasi] invalid_kec={inv_kec}, invalid_jalan={inv_jalan}, bad_srid_rs={bad_srid}, rs_tanpa_kec={orphan_rs}")
+            val_row = cur.fetchone()
+            if val_row:
+                inv_kec, inv_jalan, bad_srid, orphan_rs = val_row
+                print(f"[Validasi] invalid_kec={inv_kec}, invalid_jalan={inv_jalan}, bad_srid_rs={bad_srid}, rs_tanpa_kec={orphan_rs}")
     conn.close()
     print("[OK] Impor data ke PostgreSQL/PostGIS (EPSG:32749) selesai.")
 
@@ -1827,7 +1830,7 @@ class GeoMedisShinyApp(App):
     def init_starlette_app(self):
         starlette_app = super().init_starlette_app()
         page_paths = ("/peta", "/dashboard", "/katalog", "/wms-wfs", "/tentang")
-        extra_routes = [
+        extra_routes: list[BaseRoute] = [
             Route("/static/styles.css", _ep_css, methods=["GET"]),
             Route("/static/Logo.png", _ep_logo, methods=["GET"]),
             Route("/api/health", _ep_api_health, methods=["GET"]),
