@@ -847,13 +847,13 @@ def build_app_ui(
                         ui.tags.label(
                             ui.tags.input(type="checkbox", checked="checked", id="chkRelKa", onchange="toggleLayer('rel_ka', this.checked)"),
                             ui.tags.span(style="width:13px;height:0;border-top:2.5px dashed #78350F;display:inline-block;flex-shrink:0;"),
-                            " Jalur Rel KA (BIG)",
+                            " Jalur Rel KA",
                             style="display:flex;align-items:center;gap:6px;",
                         ),
                         ui.tags.label(
                             ui.tags.input(type="checkbox", checked="checked", id="chkRs", onchange="toggleLayer('rs', this.checked)"),
                             ui.tags.span(style="width:11px;height:11px;border-radius:50%;background:#195A5F;border:2px solid #fff;box-shadow:0 0 0 1px #195A5F;display:inline-block;flex-shrink:0;"),
-                            " Rumah Sakit (Kemenkes)",
+                            " Rumah Sakit",
                             style="display:flex;align-items:center;gap:6px;",
                         ),
                         ui.tags.label(
