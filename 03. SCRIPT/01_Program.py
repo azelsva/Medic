@@ -1871,6 +1871,8 @@ def _gml_geom(geom: dict[str, Any]) -> str:
 
 
 async def _ep_ogc_wfs(request: Request) -> Response:
+    if _ogc_param(request, "service").upper() == "WMS":
+        return await _ep_ogc_wms(request)
     from xml.sax.saxutils import escape
 
     req = _ogc_param(request, "request", "GetCapabilities").lower()
@@ -1928,6 +1930,8 @@ async def _ep_ogc_wfs(request: Request) -> Response:
 
 
 async def _ep_ogc_wms(request: Request) -> Response:
+    if _ogc_param(request, "service").upper() == "WFS":
+        return await _ep_ogc_wfs(request)
     from xml.sax.saxutils import escape
 
     req = _ogc_param(request, "request", "GetCapabilities").lower()
